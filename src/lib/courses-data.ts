@@ -346,9 +346,9 @@ export const COURSES: Course[] = [
     ],
     methodology: "Aulas com forte componente lúdico, jogos e desafios adaptados à faixa etária. O instrutor guia as crianças em um ambiente seguro e estimulante.",
     testimonial: {
-      quote: "Minha filha de 7 anos adora as aulas. Ela chega em casa contando sobre os robôs que montou e já está aprendendo a programar!",
-      name: "Fernanda Lima",
-      city: "Porto Alegre, RS",
+      quote: "Meu filho de 5 anos ama as aulas. Ele volta para casa feliz mostrando o que montou e inventando histórias.",
+      name: "Juliana Costa",
+      city: "Recife, PE",
     },
     faq: [
       { q: "É seguro para crianças pequenas?", a: "Sim. Usamos peças grandes, seguras e projetadas para a idade." },
@@ -385,9 +385,9 @@ export const COURSES: Course[] = [
     ],
     methodology: "Metodologia 100% lúdica com foco em descoberta, brincadeira e estímulo cognitivo. Cada aula é uma nova aventura adaptada à capacidade das crianças.",
     testimonial: {
-      quote: "Meu filho de 5 anos ama as aulas. Ele volta para casa feliz mostrando o que montou e inventando histórias.",
-      name: "Juliana Costa",
-      city: "Recife, PE",
+      quote: "Minha filha de 7 anos adora as aulas. Ela chega em casa contando sobre os robôs que montou e já está aprendendo a programar!",
+      name: "Fernanda Lima",
+      city: "Porto Alegre, RS",
     },
     faq: [
       { q: "Idade mínima para começar?", a: "A partir de 6 anos. Usamos peças grandes e seguras para a faixa etária." },
