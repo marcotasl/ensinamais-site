@@ -9,8 +9,8 @@ import { CATEGORIES, COURSES, getCourseImage, type Course } from "@/lib/courses-
 const MODALITIES = ["Presencial", "Semi-presencial"];
 const AGE_GROUPS = [
   { label: "4 a 6 anos", min: 4, max: 6 },
-  { label: "6 a 8 anos", min: 6, max: 8 },
-  { label: "8 a 15 anos", min: 8, max: 15 },
+  { label: "6 a 9 anos", min: 6, max: 9 },
+  { label: "10 a 14 anos", min: 10, max: 14 },
 ];
 
 // Cor de marca por categoria — cards, badges e ícones herdam o hue do curso
