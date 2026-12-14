@@ -74,7 +74,7 @@ const COURSE_MODE: Record<string, string> = {
   "Semi-presencial": "Blended",
 };
 
-// O Google lê courseWorkload em ISO 8601; a página mostra a carga por semana.
+// Carga semanal em ISO 8601 ("2h semanais" vira PT2H), como o cliente pediu para a auditoria do Semrush.
 function weeklyWorkload(frequency: string): string | undefined {
   const hours = frequency.match(/(\d+)\s*h/i)?.[1];
   return hours ? `PT${hours}H` : undefined;
