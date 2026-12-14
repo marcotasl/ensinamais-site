@@ -19,6 +19,12 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      // 301 pedido pela MoveEdu; o site não lê os redirecionamentos do Rank Math.
+      { source: "/nossa-historia-ensinamais", destination: "/nossa-historia", statusCode: 301 },
+    ];
+  },
   async rewrites() {
     return [
       // Compatibilidade com URLs legadas do Magento (.html), preservando SEO sem redirects.
