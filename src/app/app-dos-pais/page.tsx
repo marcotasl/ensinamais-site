@@ -12,6 +12,7 @@ import {
   Wallet,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { APP_PAIS_APP_STORE_URL, APP_PAIS_GOOGLE_PLAY_URL } from "@/lib/navigation";
 import FadeIn from "@/components/ui/FadeIn";
 import AppScreensSlider from "@/components/sections/AppScreensSlider";
 
@@ -26,11 +27,11 @@ export const metadata: Metadata = {
 function StoreBadges() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <a href="#" aria-label="Baixar na App Store">
+      <a href={APP_PAIS_APP_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label="Baixar na App Store">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/selos/badge-app-store.svg" alt="Baixar na App Store" className="h-14 w-auto" />
       </a>
-      <a href="#" aria-label="Disponível no Google Play">
+      <a href={APP_PAIS_GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer" aria-label="Disponível no Google Play">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/selos/badge-google-play.png" alt="Disponível no Google Play" className="h-[4.25rem] w-auto" />
       </a>

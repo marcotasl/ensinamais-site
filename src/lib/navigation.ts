@@ -28,6 +28,15 @@ export interface NavDropdown {
 }
 
 export const SCHOOL_LOCATOR_URL = "https://escolas.ensinamais.com.br/";
+
+const WHATSAPP_NUMBER = "551732148699";
+const WHATSAPP_MESSAGE = "Olá, tenho interesse nos cursos da Ensina Mais!";
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+
+/* App Portal dos Pais (com.moveedu.appensinapais), não o app dos alunos. */
+export const APP_PAIS_APP_STORE_URL = "https://apps.apple.com/br/app/id6737055451";
+export const APP_PAIS_GOOGLE_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=com.moveedu.appensinapais";
 export const STUDENT_PORTAL_URL = "https://portaldoaluno.ensinamais.com.br/login/";
 
 export const COURSE_CATEGORIES: CourseCategory[] = [
