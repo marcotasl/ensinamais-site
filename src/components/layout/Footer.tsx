@@ -12,7 +12,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import CloudDivider from "@/components/ui/CloudDivider";
-import { SCHOOL_LOCATOR_URL, STUDENT_PORTAL_URL, WHATSAPP_URL } from "@/lib/navigation";
+import { FRANCHISE_URL, SCHOOL_LOCATOR_URL, STUDENT_PORTAL_URL, WHATSAPP_URL } from "@/lib/navigation";
 
 const FOOTER_COLUMNS = [
   {
@@ -44,7 +44,7 @@ const FOOTER_COLUMNS = [
     title: "Franquia",
     dot: "bg-em-blue",
     links: [
-      { label: "Seja um Franqueado", href: "https://moveedu.com.br/ensina-mais/" },
+      { label: "Seja um Franqueado", href: FRANCHISE_URL },
       { label: "Depoimentos", href: "/#depoimentos" },
     ],
   },

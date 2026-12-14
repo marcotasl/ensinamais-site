@@ -1,5 +1,6 @@
 import { Phone, Mail, MapPin, Clock, MessageCircle, Building2, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { FRANCHISE_URL } from "@/lib/navigation";
 
 export interface ContactChannel {
   icon: LucideIcon;
@@ -36,7 +37,7 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     desc: "Quer abrir uma unidade Ensina Mais na sua cidade?",
     info: [
       { label: "E-mail", value: "franquia@moveedu.com.br", href: "mailto:franquia@moveedu.com.br" },
-      { label: "Página", value: "Saiba mais sobre franquia", href: "https://moveedu.com.br/ensina-mais/" },
+      { label: "Página", value: "Saiba mais sobre franquia", href: FRANCHISE_URL },
     ],
   },
 ];

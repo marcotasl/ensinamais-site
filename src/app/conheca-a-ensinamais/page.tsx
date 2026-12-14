@@ -13,7 +13,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import FadeIn from "@/components/ui/FadeIn";
 import InstitutionalHeroCarousel from "@/components/sections/InstitutionalHeroCarousel";
-import { SCHOOL_LOCATOR_URL } from "@/lib/navigation";
+import { FRANCHISE_URL, SCHOOL_LOCATOR_URL } from "@/lib/navigation";
 
 export const metadata: Metadata = {
   title: "Conheça a Ensina Mais Turma da Mônica",
@@ -328,7 +328,7 @@ export default function ConhecaPage() {
                     Família
                   </a>
                   <a
-                    href="https://moveedu.com.br/ensina-mais/"
+                    href={FRANCHISE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 text-sm font-bold text-white bg-white/10 backdrop-blur rounded-2xl px-5 py-4 hover:bg-white/20 transition-colors"
