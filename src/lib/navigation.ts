@@ -34,6 +34,7 @@ export const APP_PAIS_APP_STORE_URL = "https://apps.apple.com/br/app/id673705545
 export const APP_PAIS_GOOGLE_PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.moveedu.appensinapais";
 export const STUDENT_PORTAL_URL = "https://portaldoaluno.ensinamais.com.br/login/";
+export const FRANCHISE_URL = "https://sejafranqueado.moveedu.com.br/ensina-mais/";
 
 export const COURSE_CATEGORIES: CourseCategory[] = [
   {

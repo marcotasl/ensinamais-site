@@ -69,6 +69,17 @@ export function websiteSchema(): Record<string, unknown> {
   };
 }
 
+const COURSE_MODE: Record<string, string> = {
+  Presencial: "Onsite",
+  "Semi-presencial": "Blended",
+};
+
+// Carga semanal em ISO 8601 ("2h semanais" vira PT2H), como o cliente pediu para a auditoria do Semrush.
+function weeklyWorkload(frequency: string): string | undefined {
+  const hours = frequency.match(/(\d+)\s*h/i)?.[1];
+  return hours ? `PT${hours}H` : undefined;
+}
+
 export function courseSchema(course: Course, category: Category): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -80,6 +91,16 @@ export function courseSchema(course: Course, category: Category): Record<string,
       "@type": "EducationalOrganization",
       name: SITE_NAME,
       sameAs: SITE_URL,
+    },
+    offers: {
+      "@type": "Offer",
+      category: "Paid",
+      url: abs(canonicalPagePath(coursePath(course.categorySlug, course.slug))),
+    },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: COURSE_MODE[course.modality] ?? "Onsite",
+      courseWorkload: weeklyWorkload(course.frequency),
     },
   };
 }

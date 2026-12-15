@@ -4,7 +4,7 @@ import { useRef, useState, useEffect } from "react";
 import { Menu, X, ChevronDown, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { MAIN_NAV, COURSE_CATEGORIES, STUDENT_PORTAL_URL } from "@/lib/navigation";
+import { MAIN_NAV, COURSE_CATEGORIES, STUDENT_PORTAL_URL, FRANCHISE_URL } from "@/lib/navigation";
 import { useAdaptiveNavbarTone } from "@/hooks/useAdaptiveNavbarTone";
 import LeadCaptureForm from "@/components/forms/LeadCaptureForm";
 
@@ -116,7 +116,7 @@ export default function Navbar() {
               <a
                 href={item.href}
                 {...externalLinkProps(item.href)}
-                className={`flex items-center gap-1 text-sm font-semibold px-3 py-2 rounded-lg transition-colors ${useLightText ? "text-white/85 hover:text-white hover:bg-white/10" : "text-em-dark-soft hover:text-em-dark hover:bg-em-green-pale"}`}
+                className={`flex items-center gap-1 text-sm font-semibold px-2 xl:px-3 py-2 rounded-lg transition-colors ${useLightText ? "text-white/85 hover:text-white hover:bg-white/10" : "text-em-dark-soft hover:text-em-dark hover:bg-em-green-pale"}`}
               >
                 {item.label}
                 {(item.label === "Cursos" || item.children) && <ChevronDown size={14} />}
@@ -145,6 +145,14 @@ export default function Navbar() {
             className={`hidden lg:flex items-center gap-1.5 text-sm font-semibold px-3 py-2 rounded-lg transition-colors ${useLightText ? "text-white/75 hover:text-white" : "text-em-dark-soft hover:text-em-dark"}`}
           >
             <User size={15} /> Portal
+          </a>
+          <a
+            href={FRANCHISE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden lg:inline-flex items-center whitespace-nowrap rounded-lg font-bold transition-colors text-xs px-3 py-2 xl:text-sm xl:px-4 xl:py-2.5 bg-em-green-light text-em-dark hover:bg-em-green"
+          >
+            Seja um Franqueado
           </a>
           <button
             type="button"
@@ -204,6 +212,15 @@ export default function Navbar() {
               className="flex items-center gap-2 text-sm font-semibold text-em-dark-soft py-3 border-b border-wire-100"
             >
               <User size={15} /> Portal do Aluno
+            </a>
+            <a
+              href={FRANCHISE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="text-sm font-semibold text-em-dark-soft py-3 border-b border-wire-100"
+            >
+              Seja um Franqueado
             </a>
             <button
               type="button"
