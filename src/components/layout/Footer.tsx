@@ -11,9 +11,9 @@ import {
   Sun,
   GraduationCap,
 } from "lucide-react";
+import Script from "next/script";
 import CloudDivider from "@/components/ui/CloudDivider";
 import { SCHOOL_LOCATOR_URL, STUDENT_PORTAL_URL } from "@/lib/navigation";
-import FooterWhatsAppLink from "./FooterWhatsAppLink";
 
 const FOOTER_COLUMNS = [
   {
@@ -65,8 +65,6 @@ const CONTACT = [
   { icon: Mail, text: "sac@moveedu.com.br" },
   { icon: MapPin, text: "Av. Bady Bassitt, 4960 · São José do Rio Preto, SP" },
 ];
-
-const SOCIAL_ICON_CLASS = "w-11 h-11 rounded-2xl bg-white/8 text-white/85 flex items-center justify-center transition-all duration-200 hover:bg-em-yellow hover:text-em-dark hover:-rotate-6 hover:scale-105";
 
 const SOCIALS = [
   {
@@ -153,33 +151,20 @@ export default function Footer() {
                 Cola com a gente
               </span>
               <div className="flex flex-wrap gap-2.5">
-                {SOCIALS.map((s) => {
-                  const icon = (
+                {SOCIALS.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    aria-label={s.name}
+                    {...(s.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    {...(s.name === "WhatsApp" ? { "data-whatsapp-form": "" } : {})}
+                    className="w-11 h-11 rounded-2xl bg-white/8 text-white/85 flex items-center justify-center transition-all duration-200 hover:bg-em-yellow hover:text-em-dark hover:-rotate-6 hover:scale-105"
+                  >
                     <svg viewBox="0 0 24 24" fill="currentColor" className="w-[19px] h-[19px]" aria-hidden>
                       <path d={s.path} />
                     </svg>
-                  );
-
-                  if (s.name === "WhatsApp") {
-                    return (
-                      <FooterWhatsAppLink key={s.name} className={SOCIAL_ICON_CLASS}>
-                        {icon}
-                      </FooterWhatsAppLink>
-                    );
-                  }
-
-                  return (
-                    <a
-                      key={s.name}
-                      href={s.href}
-                      aria-label={s.name}
-                      {...(s.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className={SOCIAL_ICON_CLASS}
-                    >
-                      {icon}
-                    </a>
-                  );
-                })}
+                  </a>
+                ))}
               </div>
 
               {/* Reconhecimentos: selos transparentes, na mesma linha da marca do grupo */}
@@ -288,6 +273,11 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      {/* O botão flutuante de WhatsApp vem do GTM e abre o formulário de contato; o ícone do rodapé aciona esse mesmo botão.
+          Script inline para não criar arquivo JS novo: a CDN guarda 404 de /_next/static na troca de containers do deploy. */}
+      <Script id="footer-whatsapp-form" strategy="afterInteractive">
+        {`document.addEventListener("click",function(e){var a=e.target.closest("a[data-whatsapp-form]");if(!a)return;var b=document.querySelector(".pwa-fab");if(!b)return;e.preventDefault();b.click();});`}
+      </Script>
     </footer>
   );
 }
